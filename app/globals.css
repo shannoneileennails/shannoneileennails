@@ -12,8 +12,8 @@
   --font-display: var(--font-classy-brune);
 }
 
-html,
-body {
+html {
+  background-color: #122b44;
   overscroll-behavior-y: none;
 }
 
@@ -21,14 +21,18 @@ body {
   color: #faec99;
   background-color: transparent;
   font-family: var(--font-geist-sans), Arial, sans-serif;
+  overscroll-behavior-y: none;
 }
 
-/* Fixed ocean behind every page. A pseudo-element also stays put on iPhones,
-   where background-attachment: fixed does not. */
+/* Fixed ocean behind every page. 100lvh covers the area behind iOS Safari's
+   collapsing bottom URL bar so no white gap appears while scrolling. */
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100lvw;
+  height: 100lvh;
   z-index: -1;
   background:
     linear-gradient(rgb(32 74 112 / 0.45), rgb(18 43 68 / 0.55)),
