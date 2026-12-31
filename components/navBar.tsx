@@ -4,7 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 
 const navLinks = [
-  { label: 'Shop', href: '/' },
+  { label: 'Home', href: '/' },
+  { label: 'Shop', href: '/shop' },
   { label: 'Sizing', href: '/sizing' },
   { label: 'Portfolio', href: '/gallery' },
   { label: 'About', href: '/about' },
@@ -58,6 +59,7 @@ export default function Navbar() {
 
       {/* Slide-Out Left Menu Drawer */}
       <aside
+        inert={!isOpen}
         className={`fixed top-0 left-0 z-50 h-full w-72 sm:w-80 bg-neutral-950/95 backdrop-blur-xl border-r border-white/15 p-8 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}

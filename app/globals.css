@@ -1,31 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #faec99;
-  --foreground: #faec99;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-deep: #204a70;
+  --color-trench: #122b44;
+  --color-butter: #faec99;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-classy-brune);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #faec99;
-    --foreground: #faec99;
-  }
+body {
+  color: #faec99;
+  background-color: #204a70;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
-body {
-  background-image: url('/web-assets/ocean.png');
-  background-size: cover;        /* Scales the image to fill the screen without stretching */
-  background-position: center;   /* Keeps the focal point centered */
-  background-repeat: no-repeat;  /* Prevents tiling */
-  background-attachment: fixed;  /* Keeps the background still while scrolling (optional) */
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Fixed ocean behind every page. A pseudo-element also stays put on iPhones,
+   where background-attachment: fixed does not. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(32 74 112 / 0.45), rgb(18 43 68 / 0.55)),
+    url("/web-assets/ocean.webp") center / cover no-repeat;
+}
+
+:focus-visible {
+  outline: 2px solid #faec99;
+  outline-offset: 4px;
+}
+
+/* Almond nail silhouette: rounded tip on top, soft cuticle curve below */
+.nail {
+  border-radius: 50% 50% 46% 46% / 42% 42% 18% 18%;
+}
+
+/* Glossy highlight, like top coat */
+.gloss::after {
+  content: "";
+  position: absolute;
+  top: 9%;
+  left: 17%;
+  width: 12%;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.05));
+  pointer-events: none;
 }

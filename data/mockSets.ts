@@ -3,33 +3,38 @@ export interface NailSet {
   slug: string;
   title: string;
   price: number;
-  status: 'Available' | 'Sold Out' | '1 of 1';
+  quantity: number; // how many you are making in this drop
+  sold: number; // update as orders come in
   imageUrl: string;
   description: string;
   availableShapes: string[];
   availableLengths: string[];
 }
 
+export const remaining = (set: NailSet) => Math.max(set.quantity - set.sold, 0);
+
 export const mockSets: NailSet[] = [
   {
     id: 'set-01',
-    slug: 'molten-chrome-aura',
+    slug: 'cherry-ice',
     title: 'Cherry Ice',
     price: 85,
-    status: '1 of 1',
-    imageUrl: '/product/cherry-ice.jpeg', // Placeholder until you drop photos in public/
-    description: 'Hand-sculpted 3D silver chrome over a sheer magnetic cat-eye base.',
+    quantity: 1,
+    sold: 0,
+    imageUrl: '/product/cherry-ice.jpeg',
+    description: 'Deep cherry magnetic polish with an icy blue cat-eye flash.',
     availableShapes: ['Almond', 'Coffin', 'Stiletto'],
     availableLengths: ['Short', 'Medium', 'Long'],
   },
   {
     id: 'set-02',
-    slug: 'obsidian-glass-french',
+    slug: 'pinstripe-blobs',
     title: 'Pinstripe Blobs',
     price: 75,
-    status: 'Available',
+    quantity: 5,
+    sold: 0,
     imageUrl: '/product/pinstripe-blob.jpeg',
-    description: 'Deep espresso jelly base with hand-painted velvet micro-french tips.',
+    description: 'Red and black pinstripes with raised, glossy 3D blobs.',
     availableShapes: ['Square', 'Almond'],
     availableLengths: ['Short', 'Medium'],
   },
