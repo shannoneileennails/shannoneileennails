@@ -18,10 +18,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Initialize SHA-256 repo
+        run: git init --object-format=sha256
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          ref: main
+          clean: false
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
