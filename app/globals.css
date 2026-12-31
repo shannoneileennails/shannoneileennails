@@ -1,17 +1,25 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --color-deep: #204a70;
   --color-trench: #122b44;
   --color-butter: #faec99;
+}
+
+@theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-classy-brune);
 }
 
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
 body {
   color: #faec99;
-  background-color: #204a70;
+  background-color: transparent;
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
@@ -30,23 +38,4 @@ body::before {
 :focus-visible {
   outline: 2px solid #faec99;
   outline-offset: 4px;
-}
-
-/* Almond nail silhouette: rounded tip on top, soft cuticle curve below */
-.nail {
-  border: 2px;
-  border-radius: 50% 50% 46% 46% / 42% 42% 18% 18%;
-}
-
-/* Glossy highlight, like top coat */
-.gloss::after {
-  content: "";
-  position: absolute;
-  top: 9%;
-  left: 17%;
-  width: 12%;
-  height: 46%;
-  border-radius: 999px;
-  background: linear-gradient(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.05));
-  pointer-events: none;
 }

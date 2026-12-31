@@ -1,15 +1,45 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { mockSets, remaining } from '../data/mockSets';
-import SetCard from '../components/setCard';
+import Link from "next/link";
+import Image from "next/image";
+import { mockSets, remaining } from "../data/mockSets";
+import SetCard from "../components/setCard";
 
 // Five nails, thumb to pinky. Heights and tilts follow the arc of fingertips.
 const hand = [
-  { label: 'About', href: '/about', fill: 'bg-trench text-butter', pose: 'lg:translate-y-24 lg:-rotate-12', photo: null },
-  { label: 'Portfolio', href: '/gallery', fill: 'text-butter', pose: 'lg:translate-y-6 lg:-rotate-6', photo: '/product/cherry-ice.jpeg' },
-  { label: 'Shop', href: '/shop', fill: 'text-butter', pose: '', photo: '/product/pinstripe-blob.jpeg' },
-  { label: 'Sizing', href: '/sizing', fill: 'bg-butter text-deep', pose: 'lg:translate-y-6 lg:rotate-6', photo: null },
-  { label: 'FAQ', href: '/faq', fill: 'bg-deep text-butter', pose: 'lg:translate-y-20 lg:rotate-12', photo: null },
+  {
+    label: "About",
+    href: "/about",
+    fill: "bg-trench text-butter",
+    pose: "lg:translate-y-24 lg:-rotate-12",
+    photo: null,
+  },
+  {
+    label: "Portfolio",
+    href: "/gallery",
+    fill: "text-butter",
+    pose: "lg:translate-y-6 lg:-rotate-6",
+    photo: "/product/cherry-ice.jpeg",
+  },
+  {
+    label: "Shop",
+    href: "/shop",
+    fill: "text-butter",
+    pose: "",
+    photo: "/product/pinstripe-blob.jpeg",
+  },
+  {
+    label: "Sizing",
+    href: "/sizing",
+    fill: "bg-butter text-deep",
+    pose: "lg:translate-y-6 lg:rotate-6",
+    photo: null,
+  },
+  {
+    label: "FAQ",
+    href: "/faq",
+    fill: "bg-deep text-butter",
+    pose: "lg:translate-y-20 lg:rotate-12",
+    photo: null,
+  },
 ];
 
 export default function HomePage() {
@@ -17,54 +47,59 @@ export default function HomePage() {
 
   return (
     <main className="flex-1 overflow-x-clip">
-      <section className="px-4 pt-10 pb-20 lg:pb-36 text-center">
-        <h1 className="font-display text-6xl sm:text-8xl lg:text-9xl leading-none [text-shadow:0_4px_24px_rgb(18_43_68)]">
-          Shannon Eileen
-        </h1>
-        <p className="mt-4 text-lg text-white [text-shadow:0_2px_12px_rgb(18_43_68)]">
-          Hand-painted press-on nail art, made in small batches.
+      <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 py-24 text-center">
+        <p className="text-xs uppercase tracking-[0.3em] text-butter/80 mb-4">
+          Handcrafted Press-On Nail Art
         </p>
-
-        <nav aria-label="Explore" className="mt-12 mx-auto max-w-5xl flex flex-wrap justify-center items-start gap-3 sm:gap-5">
-          {hand.map((nail) => (
-            <Link
-              key={nail.href}
-              href={nail.href}
-              className={`group block w-[29%] sm:w-40 lg:w-44 ${nail.pose}`}
-            >
-              <span
-                className={`nail gloss relative flex items-end justify-center aspect-[1/2] overflow-hidden border-4 border-butter shadow-2xl shadow-trench/70 transition-transform duration-300 motion-safe:group-hover:-translate-y-4 motion-safe:group-focus-visible:-translate-y-4 ${nail.fill}`}
-              >
-                {nail.photo && (
-                  <>
-                    <Image src={nail.photo} alt="" fill sizes="180px" loading="eager" className="object-cover" />
-                    <span className="absolute inset-0 bg-gradient-to-t from-trench/95 via-trench/10 to-transparent" />
-                  </>
-                )}
-                <span className="relative font-display text-xl sm:text-3xl pb-[22%]">{nail.label}</span>
-              </span>
-            </Link>
-          ))}
-        </nav>
+        <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl leading-none text-butter">
+          Shannon Eileen Nails
+        </h1>
+        <p className="mt-6 max-w-md text-sm sm:text-base text-white/85 font-light leading-relaxed">
+          Small-batch, wearable miniature art designed and painted by hand.
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-6">
+          <Link
+            href="/shop"
+            className="border border-butter/70 bg-trench/60 backdrop-blur-sm text-butter uppercase tracking-[0.2em] text-xs px-8 py-4 hover:bg-butter hover:text-trench transition-colors duration-300"
+          >
+            Shop Drops
+          </Link>
+          <Link
+            href="/gallery"
+            className="border border-butter/70 bg-trench/60 backdrop-blur-sm text-butter uppercase tracking-[0.2em] text-xs px-8 py-4 hover:bg-butter hover:text-trench transition-colors duration-300"
+          >
+            View Portfolio
+          </Link>
+        </div>
       </section>
 
-      <section className="bg-deep/95 rounded-t-[50%_4rem] px-6 pt-20 pb-16">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="font-display text-5xl text-center mb-10">
-            {available.length ? 'In the shop now' : 'This drop is sold out'}
-          </h2>
-          <div className="flex flex-wrap justify-center gap-8">
+      <section className="bg-trench border-t border-butter/20 px-6 py-24 sm:py-32">
+        <div className="max-w-5xl mx-auto">
+          <header className="text-center mb-16 space-y-3">
+            <p className="text-xs uppercase tracking-[0.3em] text-butter/60">
+              Limited Batch
+            </p>
+            <h2 className="font-display text-4xl sm:text-5xl text-butter tracking-wide">
+              {available.length ? "In the Shop Now" : "This Drop is Sold Out"}
+            </h2>
+          </header>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12 justify-items-center">
             {available.slice(0, 3).map((set) => (
-              <div key={set.id} className="w-full max-w-[17rem]">
+              <div key={set.id} className="w-full max-w-[20rem]">
                 <SetCard set={set} />
               </div>
             ))}
           </div>
-          <p className="text-center mt-10">
-            <Link href="/shop" className="inline-block rounded-full bg-butter text-deep font-semibold px-8 py-3 hover:bg-white transition-colors">
-              See the whole collection
+
+          <div className="text-center mt-16">
+            <Link
+              href="/shop"
+              className="inline-block border border-butter/60 text-butter uppercase tracking-[0.25em] text-xs px-10 py-4 hover:bg-butter hover:text-trench transition-colors duration-300"
+            >
+              Explore Full Collection
             </Link>
-          </p>
+          </div>
         </div>
       </section>
     </main>

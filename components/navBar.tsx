@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { useState } from "react";
+import Link from "next/link";
 
 const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Shop', href: '/shop' },
-  { label: 'Sizing', href: '/sizing' },
-  { label: 'Portfolio', href: '/gallery' },
-  { label: 'About', href: '/about' },
-  { label: 'FAQ', href: '/faq' },
+  { label: "Home", href: "/" },
+  { label: "Shop", href: "/shop" },
+  { label: "Sizing", href: "/sizing" },
+  { label: "Portfolio", href: "/gallery" },
+  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 export default function Navbar() {
@@ -19,33 +19,37 @@ export default function Navbar() {
     <>
       {/* Top Minimal Header Bar */}
       <header className="sticky top-0 z-40 border-b border-white/15 bg-neutral-950/60 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div className="w-full px-6 sm:px-10 h-20 grid grid-cols-3 items-center">
           {/* Left: Hamburger Menu Trigger */}
-          <button
-            onClick={() => setIsOpen(true)}
-            aria-label="Open menu"
-            className="flex flex-col gap-1.5 p-2 -ml-2 group cursor-pointer"
-          >
-            <span className="w-6 h-px bg-current transition-transform group-hover:translate-x-0.5" />
-            <span className="w-6 h-px bg-current" />
-            <span className="w-4 h-px bg-current transition-all group-hover:w-6" />
-          </button>
+          <div className="justify-self-start">
+            <button
+              onClick={() => setIsOpen(true)}
+              aria-label="Open menu"
+              className="flex flex-col gap-1.5 py-2 group cursor-pointer"
+            >
+              <span className="w-6 h-px bg-current transition-transform group-hover:translate-x-0.5" />
+              <span className="w-6 h-px bg-current" />
+              <span className="w-4 h-px bg-current transition-all group-hover:w-6" />
+            </button>
+          </div>
 
           {/* Center: Brand Title in Classy Brune */}
           <Link
             href="/"
-            className="font-display text-2xl sm:text-3xl tracking-widest text-center"
+            className="justify-self-center font-display text-2xl sm:text-3xl tracking-widest text-center whitespace-nowrap"
           >
             Shannon Eileen
           </Link>
 
           {/* Right: Cart / Bag Count Placeholder (Ready for Shopify later) */}
-          <button
-            aria-label="Shopping bag"
-            className="text-xs tracking-widest border border-white/25 px-3 py-1.5 hover:bg-white/10 transition cursor-pointer"
-          >
-            Bag (0)
-          </button>
+          <div className="justify-self-end">
+            <button
+              aria-label="Shopping bag"
+              className="text-xs tracking-widest border border-white/25 px-3 py-1.5 hover:bg-white/10 transition cursor-pointer"
+            >
+              Bag (0)
+            </button>
+          </div>
         </div>
       </header>
 
@@ -58,14 +62,12 @@ export default function Navbar() {
       <aside
         inert={!isOpen}
         className={`fixed top-0 left-0 z-50 h-full w-72 sm:w-80 bg-neutral-950/60 backdrop-blur-md border-r border-white/15 p-8 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+          isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div>
           <div className="flex items-center justify-between pb-6 border-b border-white/15">
-            <span className="font-display text-3xl tracking-widest">
-              Menu
-            </span>
+            <span className="font-display text-3xl tracking-widest">Menu</span>
             <button
               onClick={() => setIsOpen(false)}
               aria-label="Close menu"
@@ -81,7 +83,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-2xl tracking-wider text-neutral-200 hover:text-[#e5c158] transition"
+                className="font-sans text-sm uppercase tracking-[0.25em] text-white hover:text-butter transition-colors"
               >
                 {link.label}
               </Link>

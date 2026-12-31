@@ -1,3 +1,4 @@
+// components/pageShell.tsx
 export default function PageShell({
   title,
   intro,
@@ -10,11 +11,19 @@ export default function PageShell({
   children: React.ReactNode;
 }) {
   return (
-    <main className={`flex-1 w-full mx-auto px-4 sm:px-6 py-12 ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}>
-      <div className="bg-deep/90 backdrop-blur-md border border-butter/25 rounded-t-[3rem] rounded-b-xl px-5 py-10 sm:px-10">
-        <header className="text-center mb-10">
-          <h1 className="font-display text-5xl sm:text-7xl leading-tight">{title}</h1>
-          {intro && <p className="mt-4 mx-auto max-w-xl text-neutral-100">{intro}</p>}
+    <main
+      className={`flex-1 w-full mx-auto px-4 sm:px-8 py-12 sm:py-16 ${wide ? "max-w-6xl" : "max-w-3xl"}`}
+    >
+      <div className="bg-trench/95 backdrop-blur-md border border-butter/20 px-6 py-12 sm:px-14 sm:py-16 shadow-2xl shadow-black/40">
+        <header className="text-center mb-14 pb-8 border-b border-butter/15">
+          <h1 className="font-display text-4xl sm:text-6xl leading-tight text-butter tracking-wide">
+            {title}
+          </h1>
+          {intro && (
+            <p className="mt-4 mx-auto max-w-lg text-sm sm:text-base text-white/75 font-light tracking-wide">
+              {intro}
+            </p>
+          )}
         </header>
         {children}
       </div>
