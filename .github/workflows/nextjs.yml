@@ -18,12 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Initialize SHA-256 repo
-        run: git init --object-format=sha256
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          clean: false
+      - name: Clone repository
+        run: git clone --depth=1 "https://x-access-token:${{ github.token }}@https://github.com{{ github.repository }}.git" .
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
