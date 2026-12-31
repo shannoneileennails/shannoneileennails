@@ -62,7 +62,7 @@ export default function HomePage() {
             href="/shop"
             className="border border-butter/70 bg-trench/60 backdrop-blur-sm text-butter uppercase tracking-[0.2em] text-xs px-8 py-4 hover:bg-butter hover:text-trench transition-colors duration-300"
           >
-            Shop Drops
+            Shop Available Sets
           </Link>
           <Link
             href="/gallery"
