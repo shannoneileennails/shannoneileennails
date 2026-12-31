@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageShell from "../../components/pageShell";
 import { portfolio } from "../../data/portfolio";
+import { assetPath } from "../../data/assetPath";
 
 export const metadata: Metadata = { title: "Portfolio | Shannon Eileen" };
 
@@ -21,7 +22,7 @@ export default function GalleryPage() {
             <figure className="group">
               <div className="relative aspect-[4/5] overflow-hidden border border-butter/25 bg-deep/30">
                 <Image
-                  src={piece.imageUrl}
+                  src={assetPath(piece.imageUrl)}
                   alt={piece.alt}
                   fill
                   sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"

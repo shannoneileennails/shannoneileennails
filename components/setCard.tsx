@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { NailSet, remaining } from "../data/mockSets";
+import { assetPath } from "../data/assetPath";
 
 export default function SetCard({ set }: { set: NailSet }) {
   const left = remaining(set);
@@ -12,7 +13,7 @@ export default function SetCard({ set }: { set: NailSet }) {
         <div className="border border-butter/30 bg-deep/15 p-2.5 transition-colors duration-500 group-hover:border-butter/80">
           <div className="relative aspect-[3/4] overflow-hidden border border-butter/15">
             <Image
-              src={set.imageUrl}
+              src={assetPath(set.imageUrl)}
               alt={set.title}
               fill
               sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"

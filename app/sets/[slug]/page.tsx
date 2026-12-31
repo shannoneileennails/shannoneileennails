@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Stock from "../../../components/stock";
 import { mockSets, remaining } from "../../../data/mockSets";
+import { assetPath } from "../../../data/assetPath";
 
 export function generateStaticParams() {
   return mockSets.map((set) => ({ slug: set.slug }));
@@ -20,7 +21,7 @@ export default async function SetPage({ params }: PageProps<"/sets/[slug]">) {
           {/* Left: Large Art Frame */}
           <div className="md:col-span-7 relative aspect-[4/5] overflow-hidden border border-butter/25 bg-deep/20">
             <Image
-              src={set.imageUrl}
+              src={assetPath(set.imageUrl)}
               alt={set.title}
               fill
               priority
