@@ -37,9 +37,9 @@ body::before {
   width: 100lvw;
   height: 100lvh;
   z-index: -1;
-  background:
+  /* background:
     linear-gradient(rgb(32 74 112 / 0.45), rgb(18 43 68 / 0.55)),
-    url("/shannoneileennails/web-assets/ocean.webp") center / cover no-repeat;
+    url("/shannoneileennails/web-assets/ocean.webp") center / cover no-repeat; */
 }
 
 :focus-visible {
