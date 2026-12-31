@@ -13,7 +13,10 @@
 }
 
 html {
-  background-color: #122b44;
+  background:
+    linear-gradient(rgb(32 74 112 / 0.45), rgb(18 43 68 / 0.55)),
+    url("/shannoneileennails/web-assets/ocean.webp") center / cover no-repeat
+      fixed #122b44;
   overscroll-behavior-y: none;
 }
 
