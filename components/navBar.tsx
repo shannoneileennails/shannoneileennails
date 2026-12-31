@@ -49,18 +49,15 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Backdrop Overlay when Menu is Open */}
+      {/* Invisible click area: closes the menu when you click outside it */}
       {isOpen && (
-        <div
-          onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs transition-opacity"
-        />
+        <div onClick={() => setIsOpen(false)} className="fixed inset-0 z-40" />
       )}
 
       {/* Slide-Out Left Menu Drawer */}
       <aside
         inert={!isOpen}
-        className={`fixed top-0 left-0 z-50 h-full w-72 sm:w-80 bg-neutral-950/95 backdrop-blur-xl border-r border-white/15 p-8 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 z-50 h-full w-72 sm:w-80 bg-neutral-950/60 backdrop-blur-md border-r border-white/15 p-8 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
