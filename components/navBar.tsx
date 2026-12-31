@@ -95,7 +95,7 @@ export default function Navbar() {
           <p className="uppercase tracking-widest text-neutral-300">
             Handcrafted Press-Ons
           </p>
-          <p>Limited drops &amp; custom luxury nail art.</p>
+          <p>Limited drops &amp; bespoke luxury nail art.</p>
         </div>
       </aside>
     </>
