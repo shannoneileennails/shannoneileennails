@@ -15,10 +15,7 @@ export default function GalleryPage() {
     >
       <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
         {portfolio.map((piece, i) => (
-          <li
-            key={piece.imageUrl}
-            className={i % 3 === 1 ? "lg:translate-y-12" : ""}
-          >
+          <li key={piece.imageUrl}>
             <figure className="group">
               <div className="relative aspect-[4/5] overflow-hidden border border-butter/25 bg-deep/30">
                 <Image
@@ -30,12 +27,12 @@ export default function GalleryPage() {
                 />
               </div>
               <figcaption className="mt-4 flex items-baseline justify-between border-b border-butter/15 pb-2">
-                <span className="font-display text-xl text-butter tracking-wide">
+                <span className="font-light text-xl text-butter tracking-wide uppercase">
                   {piece.title}
                 </span>
-                <span className="font-mono text-xs text-butter/50">
+                {/* <span className="font-mono text-xs text-butter/50">
                   {String(i + 1).padStart(2, "0")}
-                </span>
+                </span> */}
               </figcaption>
             </figure>
           </li>
