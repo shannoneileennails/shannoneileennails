@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
-// Replace 'your-repo-name' with your exact GitHub repository name
-const repoName = "your-repo-name";
+const repoName = "shannoneileennails";
 
 const nextConfig: NextConfig = {
   output: "export",
@@ -14,8 +13,6 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
